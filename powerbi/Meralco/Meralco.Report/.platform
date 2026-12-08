@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Meralco"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6afd9a2b-b194-42af-a044-bb5740e96814"
+  }
+}

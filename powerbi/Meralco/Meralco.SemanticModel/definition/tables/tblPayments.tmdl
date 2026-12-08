@@ -1,0 +1,78 @@
+table tblPayments
+	lineageTag: 7a79377e-21c1-4846-9ae7-6b82aa9bac1f
+
+	column PaymentID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6352f86f-6822-4713-ac8f-9b39b8e34bd8
+		summarizeBy: count
+		sourceColumn: PaymentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNo
+		dataType: string
+		lineageTag: 13e97a0c-bebe-4061-b34f-f11d594f7141
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostingDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: c9f140ea-c6d2-4fbf-b24f-0ff74b159eae
+		summarizeBy: none
+		sourceColumn: PostingDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BillingPeriodLabel
+		dataType: string
+		lineageTag: ae82173e-c5b6-4dce-af6f-e9ab5edf0e45
+		summarizeBy: none
+		sourceColumn: BillingPeriodLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountPaid
+		dataType: double
+		lineageTag: 387e0edb-45f1-4f64-9193-9b477a031da0
+		summarizeBy: sum
+		sourceColumn: AmountPaid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Channel
+		dataType: string
+		lineageTag: 9bbdd61e-ea41-471b-aef1-eed5f403c74c
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentType
+		dataType: string
+		lineageTag: 130845f1-b452-45ea-9ef1-f831c33cf769
+		summarizeBy: none
+		sourceColumn: PaymentType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblPayments = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblPayments", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"PaymentID", Int64.Type}, {"InvoiceNo", type text}, {"PostingDate", type date}, {"BillingPeriodLabel", type text}, {"AmountPaid", type number}, {"Channel", type text}, {"PaymentType", type text}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Changed column type", {{"InvoiceNo", type text}})
+				in
+				  #"Changed column type 1"
+
+	annotation PBI_ResultType = Table
+

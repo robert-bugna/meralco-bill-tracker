@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c290949002fe33d03acf",
+  "displayName": "Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "pricechart",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pricechart",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pricechart",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pricechart",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pricechart",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pricechart",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pricechart",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "billchart",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "splitchart",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "paychart",
+      "target": "headline",
+      "type": "NoFilter"
+    }
+  ],
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "pfclass",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "tblAccounts"
+              }
+            },
+            "Property": "CustomerClass"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "pfmonth",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMonth"
+              }
+            },
+            "Property": "Month Label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "pfcost",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "tblBillLines"
+              }
+            },
+            "Property": "Cost Group"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

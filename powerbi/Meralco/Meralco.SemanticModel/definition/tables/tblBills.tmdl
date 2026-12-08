@@ -1,0 +1,298 @@
+table tblBills
+	lineageTag: 3971576c-879a-4a0c-9418-cde989e08bcc
+
+	column InvoiceNo
+		dataType: string
+		lineageTag: 6493ddeb-81d6-4822-8a63-a70284d6e145
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillRefNo
+		dataType: string
+		lineageTag: 44b2549e-879d-4973-913d-cfd1907f05dd
+		summarizeBy: none
+		sourceColumn: BillRefNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillMonth
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 82037d12-8fc4-4f61-9506-c89e2d7b3adf
+		summarizeBy: none
+		sourceColumn: BillMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodStart
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 6262b794-f0ab-4d64-bdc8-6368ec68de97
+		summarizeBy: none
+		sourceColumn: PeriodStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodEnd
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 0a4d61e0-0990-4df4-bb8f-8406035145e4
+		summarizeBy: none
+		sourceColumn: PeriodEnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BillDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: e37d4bfb-4255-4e58-ba9b-6bd9e7acd2c6
+		summarizeBy: none
+		sourceColumn: BillDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: abadf6ca-9f92-4e80-8aa4-a51efe570628
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PrevReading
+		dataType: int64
+		formatString: 0
+		lineageTag: b96dc6d1-4531-4c7f-8e42-2c3d4c584bed
+		summarizeBy: none
+		sourceColumn: PrevReading
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrReading
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e35a4c1-6c7d-4ea8-8f01-20ddfc34858c
+		summarizeBy: none
+		sourceColumn: CurrReading
+
+		annotation SummarizationSetBy = Automatic
+
+	column kWh
+		dataType: int64
+		formatString: 0
+		lineageTag: d46ce2a1-b30c-4e5d-ada9-318b1b13ec31
+		summarizeBy: none
+		sourceColumn: kWh
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalEnergyAmount
+		dataType: double
+		lineageTag: 9f5072f1-4085-47a9-a44a-658412d51333
+		summarizeBy: none
+		sourceColumn: TotalEnergyAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OtherCharges
+		dataType: double
+		lineageTag: b10b9cce-54fc-4d05-bd9e-2dcddf757c44
+		summarizeBy: none
+		sourceColumn: OtherCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AppliedCredits
+		dataType: double
+		lineageTag: 20336f1c-4e6c-40a6-ac78-610d669943e7
+		summarizeBy: none
+		sourceColumn: AppliedCredits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ChargesThisPeriod
+		dataType: double
+		lineageTag: 00ed4191-ffb0-42cd-9673-b1142023046f
+		summarizeBy: none
+		sourceColumn: ChargesThisPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrevBalance
+		dataType: double
+		lineageTag: bc250e9b-6e4f-449b-8f45-be53f18e787c
+		summarizeBy: none
+		sourceColumn: PrevBalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalAmountDue
+		dataType: double
+		lineageTag: 82687e88-414b-4338-bdd5-7693d953785c
+		summarizeBy: none
+		sourceColumn: TotalAmountDue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATSalesBase
+		dataType: double
+		lineageTag: ea355e58-6d9f-4933-8b20-784dab5688d6
+		summarizeBy: none
+		sourceColumn: VATSalesBase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmount
+		dataType: double
+		lineageTag: 18193a4c-c759-425b-bf77-f07067811f52
+		summarizeBy: none
+		sourceColumn: VATAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonVATAmount
+		dataType: double
+		lineageTag: 80f47475-dedf-46eb-837b-12be7c4f2181
+		summarizeBy: none
+		sourceColumn: NonVATAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MeralcoStatedRate
+		dataType: double
+		lineageTag: 3e39b8a0-c537-4578-bfe8-c4f8a219f503
+		summarizeBy: none
+		sourceColumn: MeralcoStatedRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EffectiveRate
+		dataType: double
+		lineageTag: 5788d222-9b2e-4b9c-aeaf-eacebc6242c7
+		summarizeBy: none
+		sourceColumn: EffectiveRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllInRatePerkWh
+		dataType: double
+		lineageTag: bf9032b9-1530-4086-9951-a1e64218c437
+		summarizeBy: none
+		sourceColumn: AllInRatePerkWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaymentPosted
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: d58b374e-d443-4a87-a6f1-5209edd88f4d
+		summarizeBy: none
+		sourceColumn: PaymentPosted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DaysAfterDue
+		dataType: int64
+		formatString: 0
+		lineageTag: 76bb7c7d-0ed2-4b55-bd72-c55f7b4f91e6
+		summarizeBy: none
+		sourceColumn: DaysAfterDue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 37817731-77b7-4890-a0d2-5656428cd12f
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Label' = FORMAT(tblBills[BillMonth], "mmm yy")
+		lineageTag: fac245fe-5f17-4079-bab0-bb9b3886a41e
+		summarizeBy: none
+		sortByColumn: BillMonth
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Status' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(tblBills[DaysAfterDue]), "Not yet paid",
+			    tblBills[DaysAfterDue] <= 0, "On time",
+			    "Late"
+			)
+		lineageTag: 1a3c630f-cf42-4c8d-826b-9ada93968bad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAN
+		dataType: string
+		lineageTag: 5eaf1e81-b437-4310-87ed-d5234c65a709
+		summarizeBy: none
+		sourceColumn: CAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Period' = FORMAT(tblBills[PeriodStart], "d mmm") & " – " & FORMAT(tblBills[PeriodEnd], "d mmm yyyy")
+		lineageTag: 14c97513-ed2b-46a5-8646-7e756ece19ef
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblBills = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblBills", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"InvoiceNo", type text}, {"BillRefNo", type text}, {"BillMonth", type date}, {"PeriodStart", type date}, {"PeriodEnd", type date}, {"BillDate", type date}, {"DueDate", type date}, {"PrevReading", Int64.Type}, {"CurrReading", Int64.Type}, {"kWh", Int64.Type}, {"TotalEnergyAmount", type number}, {"OtherCharges", type number}, {"AppliedCredits", type number}, {"ChargesThisPeriod", type number}, {"PrevBalance", type number}, {"TotalAmountDue", type number}, {"VATSalesBase", type number}, {"VATAmount", type number}, {"NonVATAmount", type number}, {"MeralcoStatedRate", type number}, {"EffectiveRate", type number}, {"AllInRatePerkWh", type number}, {"PaymentPosted", type date}, {"DaysAfterDue", Int64.Type}, {"Notes", type text}, {"CAN", type text}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Changed column type", {{"InvoiceNo", type text}})
+				in
+				  #"Changed column type 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ExcelFilePath","tblBills","tblBillLines","tblPayments","tblConsumption","tblAccounts","tblAppliances","tblSettings"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table tblBills
+ref table tblBillLines
+ref table tblPayments
+ref table tblConsumption
+ref table tblAccounts
+ref table #Measures
+ref table DimMonth
+ref table LastRefresh
+ref table Outlook
+ref table 'Target kWh'
+ref table 'Hours Cut'
+ref table tblAppliances
+ref table tblSettings
+ref table 'Budget Override'
+ref table 'Monthly Budget Override'
+ref table 'Price Scenario'
+ref table 'Budget Mode'
+
+ref cultureInfo en-US
+

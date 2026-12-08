@@ -1,0 +1,78 @@
+table tblConsumption
+	lineageTag: 771f98b7-9fb1-4b36-a20e-c6ea2f401f3f
+
+	column MonthDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 7b61c60c-c4ef-4973-ba1b-4266aa853e8e
+		summarizeBy: none
+		sourceColumn: MonthDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 488f65c3-cfa0-4cbe-a9e1-7ceb6dabf3ae
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 872b3207-2d00-4437-a82e-23ecddcbf4ce
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column kWh
+		dataType: int64
+		formatString: 0
+		lineageTag: b845b678-ec36-415b-b337-1c48d8587627
+		summarizeBy: sum
+		sourceColumn: kWh
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 5fea2e5b-c685-4249-906c-b7821869732b
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT(DATE(2000, tblConsumption[Month], 1), "mmm")
+		lineageTag: b38b2c66-192e-46b5-ab80-46e162318e00
+		summarizeBy: none
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAN
+		dataType: string
+		lineageTag: 718b0fb4-4798-4cc2-b6ec-3a938bd13e44
+		summarizeBy: none
+		sourceColumn: CAN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblConsumption = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblConsumption", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"MonthDate", type date}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"kWh", Int64.Type}, {"Source", type text}, {"CAN", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

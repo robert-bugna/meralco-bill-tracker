@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f19c7a2d4e8b05c36d72",
+  "displayName": "Appliances",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "pickappliance",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "appbar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pickappliance",
+      "target": "apptable",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "appbar",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "apptable",
+      "target": "headline",
+      "type": "NoFilter"
+    }
+  ]
+}

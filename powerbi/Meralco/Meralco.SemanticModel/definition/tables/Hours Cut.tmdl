@@ -1,0 +1,14 @@
+table 'Hours Cut'
+	lineageTag: b677279c-5175-4408-b53b-499dc0b8768c
+
+	column 'Hours less per day'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3d2fc2ac-7183-4f6b-af22-6e0261851b23
+		summarizeBy: none
+		sourceColumn: [Hours less per day]
+
+	partition 'Hours Cut' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0.5, 4, 0.5), "Hours less per day", [Value])
+

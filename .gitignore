@@ -1,0 +1,12 @@
+# Your own data: never commit
+private/
+*.pdf
+*.xlsx
+!data/Meralco_Bill_Tracker_Demo.xlsx
+~$*
+
+# Power BI local cache and settings (the cache holds a full copy of the data)
+.pbi/
+**/.pbi/
+*.abf
+*.pbix

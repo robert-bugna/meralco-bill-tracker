@@ -1,0 +1,24 @@
+table 'Price Scenario'
+	lineageTag: 8ce76cfc-31d2-4e3f-ad19-988d2c1bdbba
+
+	column Scenario
+		dataType: string
+		lineageTag: fe711e01-caab-4899-bec1-e02db8237725
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Scenario]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 316abe4d-903a-425a-a73b-a83d6905b4ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	partition 'Price Scenario' = calculated
+		mode: import
+		source = DATATABLE("Scenario", STRING, "Order", INTEGER, {{"Price holds", 1}, {"Price keeps rising", 2}})
+

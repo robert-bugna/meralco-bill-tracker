@@ -1,0 +1,14 @@
+table 'Target kWh'
+	lineageTag: 555e6799-5218-4c83-9690-8add236acee7
+
+	column 'Target kWh'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fea2b1d-d880-4a6e-a04f-0419cc4b05aa
+		summarizeBy: none
+		sourceColumn: [Target kWh]
+
+	partition 'Target kWh' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(600, 800, 50), "Target kWh", [Value])
+

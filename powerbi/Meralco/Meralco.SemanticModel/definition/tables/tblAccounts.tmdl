@@ -1,0 +1,59 @@
+table tblAccounts
+	lineageTag: 596e06ba-b541-4201-bb99-c56a421e363f
+
+	column CAN
+		dataType: string
+		lineageTag: 6026c59b-198f-43cf-813f-396ecc0079c8
+		summarizeBy: none
+		sourceColumn: CAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountLabel
+		dataType: string
+		lineageTag: 5f2b4f48-4870-4864-a15f-3a2cb104ba3b
+		summarizeBy: none
+		sourceColumn: AccountLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerClass
+		dataType: string
+		lineageTag: 3e16cb4d-4b6e-44b3-9094-4625523b9c2c
+		summarizeBy: none
+		sourceColumn: CustomerClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyTargetkWh
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5e517148-d4d7-489f-9ab9-8f5f750f5eb3
+		summarizeBy: none
+		sourceColumn: MonthlyTargetkWh
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualBudget
+		dataType: double
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 34c6e01b-c68d-46d2-9ab3-4772eb876ed3
+		summarizeBy: none
+		sourceColumn: AnnualBudget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblAccounts = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblAccounts", Kind = "Table"]}[Data],
+				  #"Kept columns" = Table.SelectColumns(#"Navigation 1", {"CAN", "AccountLabel", "CustomerClass", "MonthlyTargetkWh", "AnnualBudget"}),
+				  #"Removed blank rows" = Table.SelectRows(#"Kept columns", each [CAN] <> null and [CAN] <> ""),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Removed blank rows", {{"CAN", type text}, {"AccountLabel", type text}, {"CustomerClass", type text}, {"MonthlyTargetkWh", Int64.Type}, {"AnnualBudget", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e2b6d9f4a1c8073b5d64",
+  "displayName": "Budget planner",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "budgetchart",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgetchart",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgetchart",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgetchart",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgetchart",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgetchart",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgetchart",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "budgettable",
+      "target": "headline",
+      "type": "NoFilter"
+    }
+  ]
+}

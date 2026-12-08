@@ -1,0 +1,16 @@
+table LastRefresh
+	isHidden
+	lineageTag: af4d8e8e-a24b-4d02-af55-9404c75be7f4
+
+	column RefreshedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 445cb4f5-c1ba-4187-9ed0-33d574c92fa7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RefreshedAt]
+
+	partition LastRefresh = calculated
+		mode: import
+		source = ROW("RefreshedAt", UTCNOW() + TIME(8, 0, 0))
+

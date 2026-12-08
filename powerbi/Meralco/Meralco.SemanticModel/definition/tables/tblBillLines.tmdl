@@ -1,0 +1,144 @@
+table tblBillLines
+	lineageTag: 1f096084-d4b6-4ea0-8e38-fc34a8960c08
+
+	column LineID
+		dataType: int64
+		formatString: 0
+		lineageTag: ea8a2992-0611-425c-9e47-92b502dd7111
+		summarizeBy: count
+		sourceColumn: LineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNo
+		dataType: string
+		lineageTag: bc0b53b0-8588-4b59-b46b-a01f81e51f84
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillMonth
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 064678d5-8096-4b4e-b546-c99dd4f9d325
+		summarizeBy: none
+		sourceColumn: BillMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Category
+		dataType: string
+		lineageTag: aae462e3-87c9-49de-9e23-21d6dbc5234f
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComponentStd
+		dataType: string
+		lineageTag: 0b538da3-bfb1-4d7a-87c9-225340a315f5
+		summarizeBy: none
+		sourceColumn: ComponentStd
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComponentOriginal
+		dataType: string
+		lineageTag: b1a61eef-7a64-4622-811c-cdfb9fbce6df
+		summarizeBy: none
+		sourceColumn: ComponentOriginal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base
+		dataType: double
+		lineageTag: aa57c856-ea79-4be9-85e0-335a7cbbd8bd
+		summarizeBy: sum
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit
+		dataType: string
+		lineageTag: 824e6e53-9c42-4276-8de1-a95384287f8e
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rate
+		dataType: double
+		lineageTag: ce49b097-3a42-4d67-9c1e-d60e64cee3af
+		summarizeBy: sum
+		sourceColumn: Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Amount
+		dataType: double
+		lineageTag: d3c5ba4b-404d-4548-a172-9bcb8d81de2e
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AmountPerkWh
+		dataType: double
+		lineageTag: 74a86a4e-7266-47f3-9ce2-0bfca587afc0
+		summarizeBy: sum
+		sourceColumn: AmountPerkWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Group' =
+			
+			SWITCH(
+			    TRUE(),
+			    tblBillLines[Category] = "Generation", "Generation charge",
+			    tblBillLines[Category] IN { "Transmission", "System Loss" }, "Transmission & system loss",
+			    tblBillLines[Category] = "Distribution", "Distribution (Meralco)",
+			    tblBillLines[Category] = "Government Taxes", "Government taxes",
+			    tblBillLines[Category] IN { "Other Charges", "Applied Credits" }, "Deposit & credits",
+			    "Universal charges & others"
+			)
+		lineageTag: e1c69747-7a81-4d41-a1fc-852ceea48ef5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Split' =
+			SWITCH(
+			    TRUE(),
+			    tblBillLines[Category] = "Generation", "Generation charge",
+			    tblBillLines[Category] IN { "Other Charges", "Applied Credits" }, "Deposit & credits",
+			    "All other charges"
+			)
+		lineageTag: 97293c65-cd7f-4c29-b958-ac2835ebe739
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblBillLines = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblBillLines", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"LineID", Int64.Type}, {"InvoiceNo", type text}, {"BillMonth", type date}, {"Category", type text}, {"ComponentStd", type text}, {"ComponentOriginal", type text}, {"Base", type number}, {"Unit", type text}, {"Rate", type number}, {"Amount", type number}, {"AmountPerkWh", type number}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Changed column type", {{"InvoiceNo", type text}})
+				in
+				  #"Changed column type 1"
+
+	annotation PBI_ResultType = Table
+

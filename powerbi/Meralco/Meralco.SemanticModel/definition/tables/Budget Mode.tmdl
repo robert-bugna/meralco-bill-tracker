@@ -1,0 +1,24 @@
+table 'Budget Mode'
+	lineageTag: 24e7d659-274a-4b4c-989b-fd8e69cbe20c
+
+	column Mode
+		dataType: string
+		lineageTag: 5d2f5ff8-dd98-47ef-bd1d-f3033717cb3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mode]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24f91e01-108a-46ca-bcf2-edbf6671dc46
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	partition 'Budget Mode' = calculated
+		mode: import
+		source = DATATABLE("Mode", STRING, "Order", INTEGER, {{"Spread by season", 1}, {"Same every month", 2}})
+

@@ -1,0 +1,1780 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "tblaccounts.accountlabel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblAccounts",
+			          "ConceptualProperty": "AccountLabel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Account": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.bill_amount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Bill Amount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bill (₱)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Amount (₱)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Bill amount": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.billing_period_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Billing Period Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Billing period": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.latest_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Latest Bill"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Latest bill": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.latest_price_per_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Latest Price per kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Price per kWh now": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.latest_kwh_shown": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Latest kWh Shown"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Electricity used, latest bill (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.price_before_rise": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Price Before Rise"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₱ per kWh": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.price_rising": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Price Rising"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₱ per kWh, rising": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.amount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Amount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₱": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Amount (₱)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.usage_trend": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Usage Trend"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Usage vs. last year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.monthly_price_trend": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Monthly Price Trend"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Price rise a month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.last_12m_actual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Last 12M Actual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Last 12 months": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.outlook_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Outlook kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kWh": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.outlook_actual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Outlook Actual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Actual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.outlook_same_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Outlook Same Price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "If the price holds": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.outlook_rising_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Outlook Rising Price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "If it keeps rising": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.outlook_at_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Outlook At Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "At the usage target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.outlook_budget_line": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Outlook Budget Line"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.next_bill_estimate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Next Bill Estimate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estimated next bill": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.next_12m_range": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Next 12M Range"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Next 12 months": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.next_12m_at_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Next 12M At Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "At the usage target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.budget_amount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Budget Amount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget for 12 months": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.within_budget_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Within Budget kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Within budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.cut_needed_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Cut Needed kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cut needed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "To cut vs. the forecast (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.fc_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Fc kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Expected kWh": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.allowed_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Allowed kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget allows (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Electricity the budget buys (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.cut_per_day_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Cut per Day (Budget)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cut per day (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.hardest_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Hardest Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hardest month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.months_on_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Months On Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Months on target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.over_target_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Over Target kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kWh over the target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Over the target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.worth_of_1_kwh_per_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Worth of 1 kWh per Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Saving 1 kWh a day is worth": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.within_target_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Within Target kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Within the target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.kwh_used": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "kWh Used"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kWh": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Electricity used (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.cut_per_day_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Cut per Day Needed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cut needed (kWh/day)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.could_have_saved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Could Have Saved"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Could have saved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.appliance_cost": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Appliance Cost"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₱ a month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.appliance_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Appliance kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kWh a month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.cost_per_hour_of_use": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Cost per Hour of Use"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₱ per hour of use": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.list_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "List Coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Of the latest bill, your list explains": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.list_cost": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "List Cost"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Your appliances cost a month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.unlisted_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Unlisted kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kWh a month not in your list": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.savings_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Savings Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "You would save": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.savings_kwh_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Savings kWh Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Electricity saved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.new_usage_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "New Usage Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Your usage would be about": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.hours_assumed_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Hours Assumed (Bill)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hours a day (this month)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.appliance_kwh_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Appliance kWh (Bill)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kWh this bill": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.appliance_cost_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Appliance Cost (Bill)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cost at this bill's price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.appliance_cost_today_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Appliance Cost Today (Bill)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Same use at today's price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.amount_change": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Amount Change"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change (₱)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.amount_per_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Amount per kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "₱ per kWh": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.gap_explanation": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Gap Explanation"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "What would explain the difference?": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.price_per_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Price per kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Price per kWh": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.payment_summary": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Payment Summary"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Payment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.explained_kwh_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Explained kWh (Bill)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Explained by your list": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measures.unexplained_kwh_bill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "#Measures",
+			          "ConceptualProperty": "Unexplained kWh (Bill)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Not explained": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbilllines.cost_split": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBillLines",
+			          "ConceptualProperty": "Cost Split"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Charge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbilllines.cost_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBillLines",
+			          "ConceptualProperty": "Cost Group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Charge type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbilllines.componentoriginal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBillLines",
+			          "ConceptualProperty": "ComponentOriginal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Charge (as printed on the bill)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimmonth.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimMonth",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "budget_mode.mode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Budget Mode",
+			          "ConceptualProperty": "Mode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mode": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "How the budget is spread": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "monthly_budget_override.try_a_monthly_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Monthly Budget Override",
+			          "ConceptualProperty": "Try a monthly budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Monthly budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "budget_override.try_a_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Budget Override",
+			          "ConceptualProperty": "Try a budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Annual budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "price_scenario.scenario": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Price Scenario",
+			          "ConceptualProperty": "Scenario"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Scenario": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "target_kwh.target_kwh": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Target kWh",
+			          "ConceptualProperty": "Target kWh"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Usage target (kWh a month)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Monthly target (kWh)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "outlook.month_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Outlook",
+			          "ConceptualProperty": "Month Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.month_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "Month Label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bill": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.billing_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "Billing Period"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Billing period": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.invoiceno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "InvoiceNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Invoice no.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.duedate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "DueDate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Due date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.paymentposted": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "PaymentPosted"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Paid on": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.daysafterdue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "DaysAfterDue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days after due": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblbills.payment_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblBills",
+			          "ConceptualProperty": "Payment Status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblappliances.quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblAppliances",
+			          "ConceptualProperty": "Quantity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "How many": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblappliances.hoursperday": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblAppliances",
+			          "ConceptualProperty": "HoursPerDay"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hours a day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblappliances.appliance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblAppliances",
+			          "ConceptualProperty": "Appliance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Appliance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "hours_cut.hours_less_per_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Hours Cut",
+			          "ConceptualProperty": "Hours less per day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hours less per day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblpayments.postingdate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblPayments",
+			          "ConceptualProperty": "PostingDate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Posted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblpayments.amountpaid": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblPayments",
+			          "ConceptualProperty": "AmountPaid"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Amount (₱)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tblpayments.billingperiodlabel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "tblPayments",
+			          "ConceptualProperty": "BillingPeriodLabel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "For bill": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

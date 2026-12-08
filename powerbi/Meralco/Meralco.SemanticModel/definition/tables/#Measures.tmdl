@@ -1,0 +1,837 @@
+table #Measures
+	lineageTag: 12bc49f4-d21e-46df-83f0-fe33bfb8f0f2
+
+	measure 'Bill Amount' = SUM(tblBills[ChargesThisPeriod])
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: 259737fd-20b3-4658-9a60-2d234e30175e
+
+		annotation PBI_FormatHint = {"currencyCulture":"fil-PH"}
+
+	measure 'kWh Used' = SUM(tblBills[kWh])
+		formatString: #,0
+		lineageTag: 49cade71-4bd4-45e4-9093-67ee9eb18764
+
+	measure 'Price per kWh' = DIVIDE(SUM(tblBills[TotalEnergyAmount]), [kWh Used])
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: b362c1e7-7f93-4d4c-bf21-1d93a76d9cb3
+
+		annotation PBI_FormatHint = {"currencyCulture":"fil-PH"}
+
+	measure 'Latest Bill' =
+			
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([Bill Amount], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = m)
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: 9370618d-9790-42eb-9790-be2f3982a2fd
+
+		annotation PBI_FormatHint = {"currencyCulture":"fil-PH"}
+
+	measure 'Latest Price per kWh' =
+			
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([Price per kWh], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = m)
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: b9708844-451a-4d5c-8f50-df6bc27c1a5b
+
+		annotation PBI_FormatHint = {"currencyCulture":"fil-PH"}
+
+	measure 'Price Change vs Last Year' =
+			
+			VAR m = MAX(tblBills[BillMonth])
+			VAR prev = CALCULATE([Price per kWh], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -12))
+			RETURN DIVIDE([Latest Price per kWh] - prev, prev)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e162c90e-b192-4d9d-a4ae-0081d47c6ed6
+
+	measure Amount = SUM(tblBillLines[Amount])
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 8b65c415-f714-4b04-bf43-80778a723c24
+
+		annotation PBI_FormatHint = {"currencyCulture":"fil-PH"}
+
+	measure 'Latest kWh' =
+			VAR m = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			RETURN CALCULATE([kWh Used], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = m)
+		formatString: #,0
+		lineageTag: 149ea373-07bc-4673-9438-3c9e4f53e494
+
+	measure 'Header Subtitle' =
+			VAR m = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			RETURN
+			    [Account Text] & "     |     " & "Latest bill: " & FORMAT(m, "mmmm yyyy")
+			        & "     |     Last updated: " & FORMAT(MAX(LastRefresh[RefreshedAt]), "d mmm yyyy, h:mm AM/PM")
+		lineageTag: 960705d3-83db-4728-9111-9c54384ba72c
+
+	measure 'Drill Subtitle' =
+			"Bill for " & FORMAT(MAX(tblBills[BillMonth]), "mmmm yyyy")
+			    & "     |     Billing period " & FORMAT(MIN(tblBills[PeriodStart]), "d mmm") & " – " & FORMAT(MAX(tblBills[PeriodEnd]), "d mmm yyyy")
+		lineageTag: 6e6436e9-d486-4057-a4c9-a578c1385178
+
+	measure 'Prev Bill Amount' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([Bill Amount], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -1))
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: a77b8a8a-e779-4716-8ff0-edbf4fe412dc
+
+	measure 'Bill Change vs Previous' = DIVIDE([Bill Amount] - [Prev Bill Amount], [Prev Bill Amount])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 39c3577c-9a13-4159-b7b0-b9eb498c438e
+
+	measure 'Prev Amount' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([Amount], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -1))
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: f6c515f9-158c-4904-9904-ac06275fba5b
+
+	measure 'Amount Change' = [Amount] - [Prev Amount]
+		formatString: +"₱"#,0.00;-"₱"#,0.00;"₱"0.00
+		lineageTag: 79eef314-51ca-4123-80f5-22b5574a7c56
+
+	measure 'Amount per kWh' = DIVIDE([Amount], [kWh Used])
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: 781c346a-b933-4afb-878b-823336c489be
+
+	measure 'Prev Amount per kWh' =
+			VAR m = MAX(tblBills[BillMonth])
+			VAR prevKwh = CALCULATE([kWh Used], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -1))
+			RETURN DIVIDE([Prev Amount], prevKwh)
+		formatString: "₱"#,0.00;-"₱"#,0.00;"₱"#,0.00
+		lineageTag: 77511e93-974c-4578-a79b-1d762ac729b7
+
+	measure 'Change Color' = IF([Amount Change] > 0, "#C4314B", IF([Amount Change] < 0, "#107C10", "#605E5C"))
+		lineageTag: cda8504d-b2b6-4cb2-ad6e-ce6099abc609
+
+	measure 'Payment Summary' =
+			VAR st = SELECTEDVALUE(tblBills[Payment Status])
+			VAR late = SELECTEDVALUE(tblBills[DaysAfterDue])
+			RETURN SWITCH(st, "Late", "Paid " & late & " days late", "On time", "Paid on time", "Not yet paid")
+		lineageTag: 2f905c21-6324-4c69-a71d-aefa5f6db7ce
+
+	measure 'Price Change vs Last Year Text' =
+			VAR pct = [Price Change vs Last Year]
+			RETURN IF(ISBLANK(pct), "No bill a year earlier", FORMAT(pct, "+0.0%;-0.0%;0.0%"))
+		lineageTag: 5b02f6a1-7474-48ba-9ba1-9c72a2b7c7b4
+
+	measure 'Outlook Actual' = SUM(Outlook[Actual Bill])
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: e8d38d8d-8ef8-42f7-9031-a9d607187ef6
+
+	measure 'Outlook Same Price' = SUM(Outlook[Same Price])
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: ef39de8e-2f67-410a-aa43-007db52fa897
+
+	measure 'Outlook Rising Price' = SUM(Outlook[Rising Price])
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 9e462231-5954-4ca6-a659-6f540108bf2b
+
+	measure 'Outlook kWh' = SUM(Outlook[kWh])
+		formatString: #,0
+		lineageTag: 65b29986-36dd-41a9-8617-c0b7585a27da
+
+	measure 'Next Bill kWh' =
+			VAR nm = CALCULATE(MIN(Outlook[MonthDate]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+			RETURN CALCULATE(SUM(Outlook[kWh]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = nm)
+		formatString: #,0
+		lineageTag: 6843ed54-7f24-4677-bad4-b0be9cc37bd8
+
+	measure 'Next Bill Range' =
+			VAR nm = CALCULATE(MIN(Outlook[MonthDate]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+			VAR lo = CALCULATE(SUM(Outlook[Same Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = nm)
+			VAR hi = CALCULATE(SUM(Outlook[Rising Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = nm)
+			RETURN FORMAT(lo, "₱#,0") & " – " & FORMAT(hi, "₱#,0")
+		lineageTag: 8389db17-acb8-4bee-8e93-1996c41e4761
+
+	measure 'Next 12M Same Price' = CALCULATE(SUM(Outlook[Same Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: c7a039f2-f0a6-460d-a9a1-dc71394ca0a2
+
+	measure 'Next 12M Rising Price' = CALCULATE(SUM(Outlook[Rising Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 26d27c65-1e9e-4f7d-b512-55c3cda3f226
+
+	measure 'Last 12M Actual' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			RETURN CALCULATE(SUM(tblBills[TotalEnergyAmount]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] > EDATE(lastM, -12))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 96dc812d-cd3a-4c22-b7e6-aa1616ebc794
+
+	measure 'Usage Trend' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			VAR k3 = CALCULATE(SUM(tblConsumption[kWh]), REMOVEFILTERS(tblConsumption), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblConsumption[MonthDate] > EDATE(lastM, -3), tblConsumption[MonthDate] <= lastM)
+			VAR k3prev = CALCULATE(SUM(tblConsumption[kWh]), REMOVEFILTERS(tblConsumption), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblConsumption[MonthDate] > EDATE(lastM, -15), tblConsumption[MonthDate] <= EDATE(lastM, -12))
+			RETURN DIVIDE(k3, k3prev) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 64391247-2753-4138-b0ee-3c1c1f1beb16
+
+	measure 'Monthly Price Trend' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			VAR p0 = CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = lastM)
+			VAR p12 = CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(lastM, -12))
+			RETURN DIVIDE(p0 - p12, 12)
+		formatString: +"₱"0.00;-"₱"0.00;"₱"0.00
+		lineageTag: 99457751-9cb0-4ded-9af5-fa428903689e
+
+	measure 'Forecast Subtitle' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			RETURN [Account Text] & "     |     " & "Based on bills up to " & FORMAT(lastM, "mmmm yyyy") & "     |     Forecast: " & FORMAT(EDATE(lastM, 1), "mmm yyyy") & " – " & FORMAT(EDATE(lastM, 12), "mmm yyyy")
+		lineageTag: 5cf71fe8-7ece-452a-a09b-7c2a09903375
+
+	measure 'Target kWh Value' =
+			VAR acctTarget = SUM(tblAccounts[MonthlyTargetkWh])
+			RETURN SELECTEDVALUE('Target kWh'[Target kWh], IF(acctTarget > 0, acctTarget, 700))
+		formatString: #,0
+		lineageTag: 401679fc-176a-492b-88ae-4cc5411f9ac8
+
+	measure 'Target Low kWh' = [Target kWh Value] - 100
+		formatString: #,0
+		lineageTag: d2d785b6-1bfa-4fe2-8e48-1a45ddf4122a
+
+	measure 'Daily kWh' = DIVIDE(SUM(tblBills[kWh]), SUMX(tblBills, DATEDIFF(tblBills[PeriodStart], tblBills[PeriodEnd], DAY) + 1))
+		formatString: 0.0
+		lineageTag: f93ef473-a8a7-489a-a4c8-3eec9cd78e11
+
+	measure 'Over Target kWh' = SUMX(VALUES(tblBills[BillMonth]), MAX(0, CALCULATE(SUM(tblBills[kWh])) - [Target kWh Value]))
+		formatString: #,0
+		lineageTag: 8c8dc7e1-beb3-4e7b-b97f-dc9dd11af43b
+
+	measure 'Cut per Day Needed' = DIVIDE([Over Target kWh], SUMX(tblBills, DATEDIFF(tblBills[PeriodStart], tblBills[PeriodEnd], DAY) + 1))
+		formatString: 0.0
+		lineageTag: 8d53275d-3c10-4598-8bb7-ac4545064784
+
+	measure 'Could Have Saved' =
+			SUMX(
+			    VALUES(tblBills[BillMonth]),
+			    VAR k = CALCULATE(SUM(tblBills[kWh]))
+			    VAR rate = CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])))
+			    RETURN MAX(0, k - [Target kWh Value]) * rate
+			)
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 62f975b4-fd31-44c9-ae43-164a48ed91ee
+
+	measure 'Months On Target' =
+			VAR t = [Target kWh Value]
+			VAR onT = COUNTROWS(FILTER(VALUES(tblBills[BillMonth]), CALCULATE(SUM(tblBills[kWh])) <= t))
+			RETURN onT & " of " & COUNTROWS(VALUES(tblBills[BillMonth]))
+		lineageTag: d3d79635-c671-4efe-b035-8414ac0105cc
+
+	measure 'Worth of 1 kWh per Day' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			VAR price = CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = lastM)
+			RETURN 30 * price
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: e6d8d3a2-703e-48ed-856d-e5edfa79ef1e
+
+	measure 'kWh Bar Color' = IF(SUM(tblBills[kWh]) > [Target kWh Value], "#F26522", "#2E8540")
+		lineageTag: 5d60943a-8169-4816-a195-ea86835b4509
+
+	measure 'Target Subtitle' = [Account Text] & "     |     " & "Goal: keep monthly usage between " & FORMAT([Target Low kWh], "#,0") & " and " & FORMAT([Target kWh Value], "#,0") & " kWh     |     That is about " & FORMAT([Target kWh Value] / 30.4, "0") & " kWh a day or less"
+		lineageTag: 6e51cb47-4a0d-4fe7-b4fc-64f82123f07b
+
+	measure 'Current Price per kWh' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			RETURN CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = lastM)
+		formatString: "₱"#,0.00
+		lineageTag: 9e30e4e3-5269-42c2-9f04-1548132ab07e
+
+	measure 'Appliance kWh' = SUMX(tblAppliances, tblAppliances[Quantity] * tblAppliances[Watts] / 1000 * tblAppliances[PercentRunning] * tblAppliances[HoursPerDay] * tblAppliances[DaysPerMonth])
+		formatString: #,0
+		lineageTag: b9fde238-0351-4edb-9cd2-ca7c0c8e2598
+
+	measure 'Appliance Cost' = [Appliance kWh] * [Current Price per kWh]
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 69f3c768-0d42-4ffc-a2d0-e49e2d4e27d5
+
+	measure 'Cost per Hour of Use' = SUMX(tblAppliances, tblAppliances[Quantity] * tblAppliances[Watts] / 1000 * tblAppliances[PercentRunning]) * [Current Price per kWh]
+		formatString: "₱"#,0.00
+		lineageTag: 55d7362b-6c87-4aea-86fe-e844d602861b
+
+	measure 'List kWh' = CALCULATE([Appliance kWh], REMOVEFILTERS(tblAppliances), VALUES(tblAccounts[CAN]))
+		formatString: #,0
+		lineageTag: 5480d8e2-3241-4bb8-a71d-345c296477a9
+
+	measure 'List Cost' = CALCULATE([Appliance Cost], REMOVEFILTERS(tblAppliances), VALUES(tblAccounts[CAN]))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: d88ccd84-fb00-4b6e-b8ad-44cf32a32bba
+
+	measure 'List Coverage' = DIVIDE([List kWh], [Latest kWh])
+		formatString: 0%
+		lineageTag: 0103bc7b-33c1-481b-9d9e-0909d0fb0fb5
+
+	measure 'Unlisted kWh' = MAX(0, [Latest kWh] - [List kWh])
+		formatString: #,0
+		lineageTag: f63f0078-c32a-4a15-b3f8-b8a3f36f46e6
+
+	measure 'Share of List' = DIVIDE([Appliance Cost], [List Cost])
+		formatString: 0%
+		lineageTag: b58d24ce-393b-419d-ba0b-1e91650b4a89
+
+	measure 'Biggest User' =
+			VAR top1 = TOPN(1, ALL(tblAppliances[Appliance]), [Appliance Cost], DESC)
+			VAR nm = CONCATENATEX(top1, tblAppliances[Appliance], ", ")
+			VAR sh = DIVIDE(SUMX(top1, [Appliance Cost]), [List Cost])
+			RETURN nm & " – " & FORMAT(sh, "0%") & " of your list"
+		lineageTag: df3c68a2-c681-4cdd-a8d1-1f23430aef98
+
+	measure 'Hours Cut Value' = SELECTEDVALUE('Hours Cut'[Hours less per day], 1)
+		formatString: 0.0
+		lineageTag: 05e70dfd-01ba-40a6-80b1-0ce535c6b65c
+
+	measure 'Savings kWh' =
+			IF(
+			    ISFILTERED(tblAppliances[Appliance]),
+			    SUMX(tblAppliances, tblAppliances[Quantity] * tblAppliances[Watts] / 1000 * tblAppliances[PercentRunning] * MIN(tblAppliances[HoursPerDay], [Hours Cut Value]) * tblAppliances[DaysPerMonth])
+			)
+		formatString: #,0
+		lineageTag: a5906c4d-f101-47c2-8494-d6c74f7de7c1
+
+	measure 'Savings Text' = IF(ISBLANK([Savings kWh]), "Pick an appliance", FORMAT([Savings kWh] * [Current Price per kWh], "₱#,0") & " a month")
+		lineageTag: f5a621de-3f9a-4eee-8aa1-af61e0c593da
+
+	measure 'Savings kWh Text' = IF(ISBLANK([Savings kWh]), "—", FORMAT([Savings kWh], "#,0") & " kWh a month")
+		lineageTag: 37c81385-5f53-4b7e-8a1e-4589af9c2a97
+
+	measure 'New Usage Text' =
+			VAR saved = [Savings kWh]
+			VAR newK = [Latest kWh] - saved
+			VAR t = [Target kWh Value]
+			RETURN
+			    IF(
+			        ISBLANK(saved), "—",
+			        FORMAT(newK, "#,0") & " kWh – " & IF(newK <= t, "on target", FORMAT(newK - t, "#,0") & " kWh over target")
+			    )
+		lineageTag: e58eb6a8-5f33-4804-b2c2-2d13690606f3
+
+	measure 'Appliance Subtitle' = [Account Text] & "     |     " & "Estimated from your appliance list     |     Priced at " & FORMAT([Current Price per kWh], "₱0.00") & " per kWh (latest bill)     |     Latest bill used " & FORMAT([Latest kWh], "#,0") & " kWh"
+		lineageTag: 357d5e14-c807-4641-8525-b72798c327ef
+
+	measure 'Appliance List URL' = LOOKUPVALUE(tblSettings[Value], tblSettings[Setting], "ApplianceListURL")
+		lineageTag: 64aeb1ea-389b-40ea-aec6-d1d0bcdaf736
+
+	measure 'Edit Button Text' = IF(LEN([Appliance List URL]) > 0, "Edit my appliances", "Add your Excel link in the Settings sheet")
+		lineageTag: 6e44e8b1-fbbe-4312-84db-b2edb4a535c3
+
+	measure 'Bill Days' = SUMX(tblBills, DATEDIFF(tblBills[PeriodStart], tblBills[PeriodEnd], DAY) + 1)
+		formatString: 0
+		lineageTag: 76a3e935-cb83-4ad3-90ff-da40662d64e6
+
+	measure 'Bill Is Hot Month' =
+			VAR m = MONTH(MAX(tblBills[BillMonth]))
+			VAR f = VALUE(COALESCE(LOOKUPVALUE(tblSettings[Value], tblSettings[Setting], "HotMonthFrom"), "4"))
+			VAR t = VALUE(COALESCE(LOOKUPVALUE(tblSettings[Value], tblSettings[Setting], "HotMonthTo"), "7"))
+			RETURN IF(f <= t, m >= f && m <= t, m >= f || m <= t)
+		lineageTag: 4f2a920a-066a-464d-b6a2-189266ee079e
+
+	measure 'Hours Assumed (Bill)' =
+			IF(
+			    HASONEVALUE(tblAppliances[Appliance]),
+			    VAR hot = [Bill Is Hot Month]
+			    VAR hh = SELECTEDVALUE(tblAppliances[HotMonthHours])
+			    RETURN IF(hot && NOT ISBLANK(hh), hh, SELECTEDVALUE(tblAppliances[HoursPerDay]))
+			)
+		formatString: 0.0#
+		lineageTag: 3bf54ce2-8cd1-486b-874f-5f95f40d0959
+
+	measure 'Appliance kWh (Bill)' =
+			VAR hot = [Bill Is Hot Month]
+			VAR days = [Bill Days]
+			RETURN
+			    SUMX(
+			        tblAppliances,
+			        VAR hrs = IF(hot && NOT ISBLANK(tblAppliances[HotMonthHours]), tblAppliances[HotMonthHours], tblAppliances[HoursPerDay])
+			        RETURN tblAppliances[Quantity] * tblAppliances[Watts] / 1000 * tblAppliances[PercentRunning] * hrs * DIVIDE(tblAppliances[DaysPerMonth], 30) * days
+			    )
+		formatString: #,0
+		lineageTag: af73de99-079c-4d1d-aad6-7140df73305b
+
+	measure 'Appliance Cost (Bill)' = [Appliance kWh (Bill)] * [Price per kWh]
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 369aae50-926a-4fc8-9497-70381374ab88
+
+	measure 'Appliance Cost Today (Bill)' = [Appliance kWh (Bill)] * [Current Price per kWh]
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 2d208dae-b0de-47af-9956-934a766f4ed9
+
+	measure 'List kWh (Bill)' = CALCULATE([Appliance kWh (Bill)], REMOVEFILTERS(tblAppliances), VALUES(tblAccounts[CAN]))
+		formatString: #,0
+		lineageTag: fe890361-a887-45ae-a691-d058d6ade763
+
+	measure 'Explained kWh (Bill)' = MIN([kWh Used], [List kWh (Bill)])
+		formatString: #,0
+		lineageTag: a4f7b874-0487-4445-9725-2d6c4ca4475c
+
+	measure 'Unexplained kWh (Bill)' = MAX(0, [kWh Used] - [List kWh (Bill)])
+		formatString: #,0
+		lineageTag: 3036d934-9654-416b-ad0f-f2493858fc7d
+
+	measure 'Gap Explanation' =
+			VAR used = [kWh Used]
+			VAR listK = [List kWh (Bill)]
+			VAR gap = used - listK
+			VAR days = [Bill Days]
+			VAR acs = FILTER(CALCULATETABLE(tblAppliances, REMOVEFILTERS(tblAppliances), VALUES(tblAccounts[CAN])), tblAppliances[Category] = "Cooling" && tblAppliances[Watts] >= 500)
+			VAR acKw = SUMX(acs, tblAppliances[Quantity] * tblAppliances[Watts] / 1000 * tblAppliances[PercentRunning])
+			VAR n = SUMX(acs, tblAppliances[Quantity])
+			VAR season = IF([Bill Is Hot Month], "This is a hot month, so hot-month hours were used.", "This is a regular month, so normal hours were used.")
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(used), BLANK(),
+			        gap < -0.05 * used, "Your list adds up to " & FORMAT(-gap, "#,0") & " kWh MORE than this bill. Some hours or watts are probably set too high. " & season,
+			        gap <= 0.05 * used, "Your list explains this bill almost exactly. " & season,
+			        acKw = 0, "About " & FORMAT(gap, "#,0") & " kWh (" & FORMAT(DIVIDE(gap, days), "0.0") & " kWh a day) is not covered by your list. " & season,
+			        "The " & FORMAT(gap, "#,0") & " kWh gap equals about " & FORMAT(DIVIDE(gap, acKw * days), "0.0")
+			            & " extra hours a day of your " & IF(n > 1, n & " aircons", "aircon") & " running. " & season
+			    )
+		lineageTag: 57f57b92-6c85-45a8-8cfe-2bd369d1c187
+
+	measure 'Appliance Section Subtitle' = "Your appliance list explains " & FORMAT(DIVIDE([List kWh (Bill)], [kWh Used]), "0%") & " of this bill (" & FORMAT([List kWh (Bill)], "#,0") & " of " & FORMAT([kWh Used], "#,0") & " kWh, " & [Bill Days] & " days)"
+		lineageTag: b2703234-14ad-4abb-8a47-3f91d51a70cf
+
+	measure 'Status Color' = SWITCH(SELECTEDVALUE(tblBills[Payment Status]), "Late", "#605E5C", "On time", "#107C10", "#F26522")
+		lineageTag: 34ebe004-a794-43d3-a498-f1a428bbe076
+
+	measure 'Account Text' =
+			VAR n = COUNTROWS(VALUES(tblAccounts[CAN]))
+			RETURN IF(n = 1, SELECTEDVALUE(tblAccounts[AccountLabel]) & " (" & SELECTEDVALUE(tblAccounts[CustomerClass]) & ")", "All accounts (" & n & ")")
+		lineageTag: c6bf0822-f1bd-4e63-8cd8-f591b693d0a8
+
+	measure 'Context Line' =
+			VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]))
+			RETURN "Meralco Bill Tracker  ·  " & [Account Text] & "  ·  Latest bill " & FORMAT(lastM, "mmm yyyy") & "  ·  Updated " & FORMAT(MAX(LastRefresh[RefreshedAt]), "d mmm yyyy, h:mm AM/PM")
+		lineageTag: 4504ec12-f8ec-4156-b9d8-0146c111bab6
+
+	measure 'Drill Context Line' = "Bill details  ·  " & [Account Text] & "  ·  " & [Drill Subtitle]
+		lineageTag: 506d95eb-72ee-4414-b6f0-a9c5abe52bda
+
+	measure 'Year Ago Bill' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([Bill Amount], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -12))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 3f466bdc-9fdd-4d12-b9b2-f7e18c04d1df
+
+	measure 'Year Ago kWh' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([kWh Used], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -12))
+		formatString: #,0
+		lineageTag: da4b9604-96cf-4b36-b640-ebb15333e351
+
+	measure 'Year Ago Price' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([Price per kWh], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -12))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: aaace12b-b567-49a6-b1ee-967648e75399
+
+	measure 'Latest kWh Shown' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN CALCULATE([kWh Used], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = m)
+		formatString: #,0
+		lineageTag: c16ff907-d0eb-4ac7-b2ae-4e3a482ffe08
+
+	measure 'Headline Overview' =
+			VAR m = MAX(tblBills[BillMonth])
+			VAR b = [Latest Bill]
+			VAR b0 = [Year Ago Bill]
+			VAR k = [Latest kWh Shown]
+			VAR k0 = [Year Ago kWh]
+			VAR p = [Latest Price per kWh]
+			VAR p0 = [Year Ago Price]
+			VAR dk = DIVIDE(k - k0, k0)
+			VAR db = DIVIDE(b - b0, b0)
+			VAR dp = DIVIDE(p - p0, p0)
+			RETURN
+			    IF(
+			        ISBLANK(b0) || ISBLANK(k0),
+			        "The " & FORMAT(m, "mmmm yyyy") & " bill was " & FORMAT(b, "₱#,0") & " for " & FORMAT(k, "#,0") & " kWh, at " & FORMAT(p, "₱0.00") & " per kWh.",
+			        "We used " & FORMAT(ABS(dk), "0%") & IF(dk < 0, " less", " more") & " electricity than last " & FORMAT(m, "mmmm")
+			            & IF(SIGN(dk) <> SIGN(db), " but", " and") & " paid " & FORMAT(ABS(db), "0.0%") & IF(db < 0, " less", " more")
+			            & ". The price per kWh " & IF(dp >= 0, "rose ", "fell ") & FORMAT(ABS(dp), "0%") & "."
+			    )
+		lineageTag: 928adbb3-330c-4f88-9664-11c91aa1b3b6
+
+	measure 'Bill Compare' =
+			VAR m = MAX(tblBills[BillMonth])
+			VAR b0 = [Year Ago Bill]
+			RETURN IF(ISBLANK(b0), "no bill a year earlier", FORMAT([Latest Bill] - b0, "+₱#,0;-₱#,0") & " vs " & FORMAT(EDATE(m, -12), "mmm yyyy"))
+		lineageTag: e1a9fa66-2ea1-425f-a5bd-23af25306fbf
+
+	measure 'Price Compare' = IF(ISBLANK([Price Change vs Last Year]), "no bill a year earlier", FORMAT([Price Change vs Last Year], "+0.0%;-0.0%") & " vs a year ago")
+		lineageTag: 09f7dd13-c698-48e7-9806-54c73f403e89
+
+	measure 'kWh Compare' =
+			VAR k0 = [Year Ago kWh]
+			RETURN IF(ISBLANK(k0), "no bill a year earlier", FORMAT(DIVIDE([Latest kWh Shown] - k0, k0), "+0%;-0%") & " vs a year ago")
+		lineageTag: af33008a-d01d-42ea-a8c6-8de8cf27c0f0
+
+	measure 'Price Points' =
+			VAR cur = MAX(tblBills[BillMonth])
+			VAR f = CALCULATE(MIN(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR l = CALCULATE(MAX(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			RETURN IF(cur = f || cur = l, [Price per kWh])
+		formatString: "₱"0.00
+		lineageTag: 56d4464c-4be1-4e8a-ac20-e799e8207d29
+
+	measure 'Price Title' =
+			VAR f = CALCULATE(MIN(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR l = CALCULATE(MAX(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR pf = CALCULATE([Price per kWh], ALLSELECTED(tblBills), tblBills[BillMonth] = f)
+			VAR pl = CALCULATE([Price per kWh], ALLSELECTED(tblBills), tblBills[BillMonth] = l)
+			VAR d = DIVIDE(pl - pf, pf)
+			RETURN "The price per kWh " & IF(d >= 0, "rose ", "fell ") & FORMAT(ABS(d), "0%") & ", from " & FORMAT(pf, "₱0.00") & " (" & FORMAT(f, "mmm yyyy") & ") to " & FORMAT(pl, "₱0.00") & " (" & FORMAT(l, "mmm yyyy") & ")"
+		lineageTag: 8ba20c1c-750b-47f3-b586-5bcce16241a0
+
+	measure 'Price Driver Text' =
+			VAR low = [Price Low Month]
+			VAR l = CALCULATE(MAX(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR gf = CALCULATE(AVERAGE(tblBillLines[Rate]), tblBillLines[ComponentStd] = "Generation Charge", ALLSELECTED(tblBills), tblBills[BillMonth] = low)
+			VAR gl = CALCULATE(AVERAGE(tblBillLines[Rate]), tblBillLines[ComponentStd] = "Generation Charge", ALLSELECTED(tblBills), tblBills[BillMonth] = l)
+			RETURN
+			    IF(
+			        low = l,
+			        "Grey: earlier bills. Orange: latest bill.",
+			        "Orange: rising since " & FORMAT(low, "mmm yyyy") & ", mostly the generation charge, " & FORMAT(gf, "₱0.00") & " → " & FORMAT(gl, "₱0.00") & " per kWh (" & FORMAT(DIVIDE(gl - gf, gf), "+0%;-0%") & ")"
+			    )
+		lineageTag: c3ed964f-5918-479e-81c2-55197352bc0d
+
+	measure 'Hot Season Text' = FORMAT(DATE(2000, VALUE(COALESCE(LOOKUPVALUE(tblSettings[Value], tblSettings[Setting], "HotMonthFrom"), "4")), 1), "mmmm") & " to " & FORMAT(DATE(2000, VALUE(COALESCE(LOOKUPVALUE(tblSettings[Value], tblSettings[Setting], "HotMonthTo"), "7")), 1), "mmmm")
+		lineageTag: 6e5437f7-9542-46b4-ac04-22ef1b2cf21d
+
+	measure 'Season Color' = IF([Bill Is Hot Month], "#F26522", "#C6CBD3")
+		lineageTag: 94d209f1-6d56-4cfe-acf4-4095654510fd
+
+	measure 'Billing Period Text' = SELECTEDVALUE(tblBills[Billing Period])
+		lineageTag: 87104624-eb96-4885-b5e1-fe6a048744f7
+
+	measure 'Bills Title' =
+			VAR t = TOPN(1, CALCULATETABLE(VALUES(tblBills[BillMonth]), ALLSELECTED(tblBills)), [Bill Amount])
+			VAR pm = MAXX(t, tblBills[BillMonth])
+			RETURN "Summer bills are the highest: " & FORMAT(pm, "mmmm yyyy") & " was " & FORMAT(CALCULATE([Bill Amount], ALLSELECTED(tblBills), tblBills[BillMonth] = pm), "₱#,0")
+		lineageTag: 7a10e7d1-4b58-4d82-9b13-b552ffccc52f
+
+	measure 'Bills Subtitle' =
+			VAR t = TOPN(1, CALCULATETABLE(VALUES(tblBills[BillMonth]), ALLSELECTED(tblBills)), [Bill Amount])
+			VAR pm = MAXX(t, tblBills[BillMonth])
+			VAR per = CALCULATE(MIN(tblBills[Billing Period]), ALLSELECTED(tblBills), tblBills[BillMonth] = pm)
+			RETURN "Orange: " & [Hot Season Text] & " bills. Each bill covers the month before it; the " & FORMAT(pm, "mmmm") & " bill is " & per & "."
+		lineageTag: 9165ac64-842b-4bb4-af06-9f0548317a37
+
+	measure 'Gen Share Title' =
+			VAR f = CALCULATE(MIN(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR l = CALCULATE(MAX(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR sf = DIVIDE(CALCULATE(SUM(tblBillLines[Amount]), tblBillLines[Category] = "Generation", ALLSELECTED(tblBills), tblBills[BillMonth] = f), CALCULATE(SUM(tblBills[TotalEnergyAmount]), ALLSELECTED(tblBills), tblBills[BillMonth] = f))
+			VAR sl = DIVIDE(CALCULATE(SUM(tblBillLines[Amount]), tblBillLines[Category] = "Generation", ALLSELECTED(tblBills), tblBills[BillMonth] = l), CALCULATE(SUM(tblBills[TotalEnergyAmount]), ALLSELECTED(tblBills), tblBills[BillMonth] = l))
+			RETURN "The generation charge is " & FORMAT(sl, "0%") & " of the latest bill, " & IF(sl >= sf, "up", "down") & " from " & FORMAT(sf, "0%") & " in " & FORMAT(f, "mmm yyyy")
+		lineageTag: 8c1c046c-0492-4d60-b4f9-c05db7d5c795
+
+	measure 'Avg Days After Due' = AVERAGEX(FILTER(tblBills, NOT ISBLANK(tblBills[DaysAfterDue])), tblBills[DaysAfterDue])
+		formatString: 0
+		lineageTag: 9cf19304-8894-4b4c-8cd6-902f1f67da81
+
+	measure 'Payment Title' =
+			VAR a = [Avg Days After Due]
+			RETURN IF(a <= 0, "Payment timing: bills were paid on time", "Payment timing: bills were paid " & FORMAT(a, "0") & " days after the due date on average")
+		lineageTag: 1cc64e8b-6dbe-4d99-99b6-edaf281f0999
+
+	measure 'Payment Subtitle' =
+			VAR dd = MEDIANX(tblBills, DAY(tblBills[DueDate]))
+			VAR pd = MEDIANX(FILTER(tblBills, NOT ISBLANK(tblBills[PaymentPosted])), DAY(tblBills[PaymentPosted]))
+			RETURN "Bills fall due around day " & FORMAT(dd, "0") & "; payments usually post around day " & FORMAT(pd, "0") & IF(pd < dd, " of the next month.", " of the same month.")
+		lineageTag: a63ba969-551d-4c06-86a8-c770b74d46b6
+
+	measure 'Forecast Headline' =
+			VAR A = [Last 12M Actual]
+			VAR S = [Next 12M Same Price]
+			VAR R = [Next 12M Rising Price]
+			RETURN "Next year's electricity will likely cost " & FORMAT(S, "₱#,0") & "–" & FORMAT(R, "₱#,0") & ": " & FORMAT(DIVIDE(S - A, A), "0%;-0%") & " to " & FORMAT(DIVIDE(R - A, A), "0%;-0%") & " more than the " & FORMAT(A, "₱#,0") & " of the last 12 months."
+		lineageTag: 85cc09ad-4f6a-4af3-9945-bfcd92413def
+
+	measure 'Next Bill Estimate' =
+			VAR nm = CALCULATE(MIN(Outlook[MonthDate]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+			RETURN CALCULATE(SUM(Outlook[Same Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = nm)
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 46315fbf-6aaa-4188-9a69-d528ab42dc98
+
+	measure 'Next Bill Compare' =
+			VAR nm = CALCULATE(MIN(Outlook[MonthDate]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+			RETURN FORMAT([Next Bill kWh], "#,0") & " kWh expected in " & FORMAT(nm, "mmmm yyyy")
+		lineageTag: e058fb30-04f9-403c-b99e-b72564388ce7
+
+	measure 'Next 12M Range' = FORMAT([Next 12M Same Price] / 1000, "₱#,0") & "k – " & FORMAT([Next 12M Rising Price] / 1000, "₱#,0") & "k"
+		lineageTag: 095d3eff-5cff-4154-af66-c868c17ed88e
+
+	measure 'Next 12M Range Compare' = "if the price holds  →  if it keeps rising"
+		lineageTag: 3ad37193-4e67-4be4-82ff-f4fad254bd63
+
+	measure 'Outlook At Target' =
+			SUMX(
+			    Outlook,
+			    VAR tg = IF(ISFILTERED('Target kWh'[Target kWh]), SELECTEDVALUE('Target kWh'[Target kWh]), COALESCE(RELATED(tblAccounts[MonthlyTargetkWh]), 700))
+			    RETURN IF(Outlook[Period] = "Forecast", MIN(Outlook[kWh], tg) * DIVIDE(Outlook[Same Price], Outlook[kWh]), Outlook[Same Price])
+			)
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 688168d4-8565-4d2b-9165-95a349450608
+
+	measure 'Next 12M At Target' = CALCULATE([Outlook At Target], REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast")
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: eacef870-d637-4a16-b0f3-bfa3a958cce9
+
+	measure 'At Target Compare' = "saves about " & FORMAT([Next 12M Same Price] - [Next 12M At Target], "₱#,0") & " vs. the forecast"
+		lineageTag: 0c24a73f-7b92-468b-bfa4-441501730dc6
+
+	measure 'Forecast Line Title' =
+			VAR t = TOPN(1, CALCULATETABLE(VALUES(Outlook[MonthDate]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast"), CALCULATE(SUM(Outlook[Same Price])))
+			VAR pm = MAXX(t, Outlook[MonthDate])
+			VAR lo = CALCULATE(SUM(Outlook[Same Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = pm)
+			VAR hi = CALCULATE(SUM(Outlook[Rising Price]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = pm)
+			RETURN "The next peak is " & FORMAT(pm, "mmmm yyyy") & ": " & FORMAT(lo, "₱#,0") & "–" & FORMAT(hi, "₱#,0")
+		lineageTag: 93511b2f-beff-4c22-a778-b10d69d033dd
+
+	measure 'Usage Peak Title' =
+			VAR t = TOPN(1, CALCULATETABLE(VALUES(Outlook[MonthDate]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[Period] = "Forecast"), CALCULATE(SUM(Outlook[kWh])))
+			VAR pm = MAXX(t, Outlook[MonthDate])
+			RETURN "Usage should peak again at about " & FORMAT(CALCULATE(SUM(Outlook[kWh]), REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]), Outlook[MonthDate] = pm), "#,0") & " kWh in " & FORMAT(pm, "mmmm yyyy")
+		lineageTag: 5a46a01f-e434-4a3e-8f89-8aa54739fc60
+
+	measure 'Budget Amount' =
+			VAR ov = SELECTEDVALUE('Budget Override'[Try a budget])
+			VAR mo = SELECTEDVALUE('Monthly Budget Override'[Try a monthly budget])
+			VAR acct = SUM(tblAccounts[AnnualBudget])
+			RETURN COALESCE(ov, mo * 12, IF(acct > 0, acct, [Last 12M Actual]))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 7a2bbb27-4f19-46c9-ac80-30e7300c9037
+
+	measure 'Budget Source Text' = IF(ISFILTERED('Budget Override'[Try a budget]), "annual budget picked", IF(ISFILTERED('Monthly Budget Override'[Try a monthly budget]), "monthly budget picked × 12", IF(SUM(tblAccounts[AnnualBudget]) > 0, "from the Accounts sheet", "no budget set, so last 12 months' spend")))
+		lineageTag: 79a14d75-bfe0-41c1-a593-f52048cdcbe6
+
+	measure 'Fc kWh' = CALCULATE(SUM(Outlook[kWh]), Outlook[Period] = "Forecast")
+		formatString: #,0
+		lineageTag: 24ec81be-4b69-4cec-9963-9c7454ccda9c
+
+	measure 'Fc Cost' =
+			VAR rising = SELECTEDVALUE('Price Scenario'[Scenario], "Price holds") = "Price keeps rising"
+			RETURN CALCULATE(IF(rising, SUM(Outlook[Rising Price]), SUM(Outlook[Same Price])), Outlook[Period] = "Forecast")
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 552ee1d9-b7c6-4073-acdf-13f140d30e5b
+
+	measure 'Fc Cost Total' = CALCULATE([Fc Cost], REMOVEFILTERS(Outlook), VALUES(tblAccounts[CAN]))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: ab876cc0-2094-41f3-af46-19ffa752aafb
+
+	measure 'Allowed kWh' =
+			VAR flat = SELECTEDVALUE('Budget Mode'[Mode], "Spread by season") = "Same every month"
+			VAR B = [Budget Amount]
+			VAR ratio = DIVIDE(B, [Fc Cost Total])
+			RETURN
+			    SUMX(
+			        CALCULATETABLE(VALUES(Outlook[MonthDate]), Outlook[Period] = "Forecast"),
+			        VAR k = [Fc kWh]
+			        VAR price = DIVIDE([Fc Cost], k)
+			        RETURN IF(flat, DIVIDE(B / 12, price), k * ratio)
+			    )
+		formatString: #,0
+		lineageTag: f8977329-793a-4362-832a-bb8f1267656b
+
+	measure 'Within Budget kWh' = SUMX(CALCULATETABLE(VALUES(Outlook[MonthDate]), Outlook[Period] = "Forecast"), MIN([Fc kWh], [Allowed kWh]))
+		formatString: #,0
+		lineageTag: 06906b91-0532-472e-8b4d-d825f113a7d9
+
+	measure 'Cut Needed kWh' = SUMX(CALCULATETABLE(VALUES(Outlook[MonthDate]), Outlook[Period] = "Forecast"), MAX(0, [Fc kWh] - [Allowed kWh]))
+		formatString: #,0
+		lineageTag: 0bca001e-11e6-4207-92fa-7314777c2dc9
+
+	measure 'Cut Needed Pct' = DIVIDE([Cut Needed kWh], [Fc kWh])
+		formatString: 0%
+		lineageTag: 8a0bdf44-90ac-478a-b9ec-843420c954c2
+
+	measure 'Fc Days' = SUMX(CALCULATETABLE(VALUES(Outlook[MonthDate]), Outlook[Period] = "Forecast"), DAY(EOMONTH(Outlook[MonthDate], 0)))
+		formatString: 0
+		lineageTag: 42ab19d7-0558-48b3-a4ad-adec2fcbcc81
+
+	measure 'Cut per Day (Budget)' = DIVIDE([Cut Needed kWh], [Fc Days])
+		formatString: 0.0
+		lineageTag: 1c2f8c47-f6a7-4c7d-8afd-e2588c7156e7
+
+	measure 'Budget Headline' =
+			VAR B = [Budget Amount]
+			VAR cut = [Cut Needed kWh]
+			RETURN
+			    IF(
+			        cut > 0,
+			        "To stay within " & FORMAT(B, "₱#,0") & ", we need to use " & FORMAT([Cut Needed Pct], "0%") & " less electricity than forecast: about " & FORMAT([Cut per Day (Budget)], "0.0") & " kWh less a day.",
+			        "A budget of " & FORMAT(B, "₱#,0") & " covers the forecast, with about " & FORMAT(B - [Fc Cost Total], "₱#,0") & " to spare."
+			    )
+		lineageTag: 91742dcc-c0cb-4242-b2db-ee29a1d7461b
+
+	measure 'Allowed Compare' = FORMAT(DIVIDE([Allowed kWh], 12), "#,0") & " kWh a month on average"
+		lineageTag: 8e38b2bf-f682-4197-a45c-d6838cde43cb
+
+	measure 'Cut Compare' = FORMAT([Cut Needed Pct], "0%") & " of the forecast, " & FORMAT([Cut per Day (Budget)], "0.0") & " kWh a day"
+		lineageTag: df0ae1e9-752a-4ca8-b32f-e8a2c824a132
+
+	measure 'Hardest Month' =
+			VAR t = TOPN(1, CALCULATETABLE(VALUES(Outlook[MonthDate]), Outlook[Period] = "Forecast"), [Cut per Day (Budget)])
+			VAR hm = MAXX(t, Outlook[MonthDate])
+			RETURN IF([Cut Needed kWh] > 0, FORMAT(hm, "mmmm yyyy"), "None")
+		lineageTag: b5570773-1b00-4850-80da-0c501eeac89a
+
+	measure 'Hardest Month Compare' =
+			VAR t = TOPN(1, CALCULATETABLE(VALUES(Outlook[MonthDate]), Outlook[Period] = "Forecast"), [Cut per Day (Budget)])
+			RETURN IF([Cut Needed kWh] > 0, FORMAT(MAXX(t, [Cut per Day (Budget)]), "0.0") & " kWh a day less", "every month fits the budget")
+		lineageTag: 90f628de-12ae-445e-a3f4-9443c074f574
+
+	measure 'Budget Context' = "Budget " & FORMAT([Budget Amount], "₱#,0") & " a year (" & FORMAT([Budget Amount] / 12, "₱#,0") & " a month)  ·  " & [Budget Source Text]
+		lineageTag: 6957cef6-4dd0-472d-a462-995f0f3ea198
+
+	measure 'Within Target kWh' =
+			VAR t = [Target kWh Value]
+			RETURN SUMX(VALUES(tblBills[BillMonth]), MIN(CALCULATE(SUM(tblBills[kWh])), t))
+		formatString: #,0
+		lineageTag: a7f19535-5075-468d-ac6f-727799d1e79b
+
+	measure 'Target Headline' =
+			VAR t = [Target kWh Value]
+			VAR s = [Could Have Saved]
+			VAR top2 = TOPN(2, VALUES(tblBills[BillMonth]), [Could Have Saved])
+			VAR s2 = SUMX(top2, [Could Have Saved])
+			VAR names = CONCATENATEX(top2, FORMAT(tblBills[BillMonth], "mmmm"), " and ", tblBills[BillMonth], ASC)
+			RETURN
+			    IF(
+			        s <= 0,
+			        "Every bill shown stayed within " & FORMAT(t, "#,0") & " kWh a month.",
+			        "Staying at " & FORMAT(t, "#,0") & " kWh a month would have saved " & FORMAT(s, "₱#,0") & "; " & names & " alone account for " & FORMAT(DIVIDE(s2, s), "0%") & " of it."
+			    )
+		lineageTag: 16f0db21-e327-488a-9acf-7f7f4871fc4b
+
+	measure 'Months On Target Compare' = "bills at or under " & FORMAT([Target kWh Value], "#,0") & " kWh"
+		lineageTag: 9097f5dc-e5b3-4c8e-bdf4-1a88ec794e73
+
+	measure 'Over Target Compare' = "worth " & FORMAT([Could Have Saved], "₱#,0") & " at each month's price"
+		lineageTag: 04fa3e84-2dae-4d04-a521-0009c7ca0c48
+
+	measure 'Worth Compare' = "a month, for every 1 kWh saved a day"
+		lineageTag: 423f4d68-af06-4c79-b054-11f78c24b6ec
+
+	measure 'Target Chart Title' =
+			VAR mx = MAXX(VALUES(tblBills[BillMonth]), [Cut per Day Needed])
+			RETURN "Most months miss by a little; the worst needed " & FORMAT(mx, "0.0") & " kWh a day less"
+		lineageTag: ad78d946-4d14-48ca-b462-4c4b4009ab78
+
+	measure 'Appliance Headline' =
+			VAR t2 = TOPN(2, ALL(tblAppliances[Appliance]), [Appliance Cost])
+			VAR sh = DIVIDE(SUMX(t2, [Appliance Cost]), [List Cost])
+			VAR top1 = TOPN(1, ALL(tblAppliances[Appliance]), [Appliance Cost])
+			VAR n1 = CONCATENATEX(top1, tblAppliances[Appliance], ", ")
+			VAR h1 = SUMX(top1, [Cost per Hour of Use])
+			RETURN
+			    IF(
+			        ISBLANK([List Cost]),
+			        "Add your appliances in the Excel file to see where your electricity goes.",
+			        "Your two biggest appliances make up " & FORMAT(sh, "0%") & " of what your appliances cost; the " & n1 & " costs about " & FORMAT(h1, "₱0") & " for every hour it runs."
+			    )
+		lineageTag: 0c17dcdd-db6d-4f47-8947-a1b89ffbd937
+
+	measure 'Appliance Bar Color' = IF(RANKX(ALL(tblAppliances[Appliance]), [Appliance Cost], , DESC) <= 2, "#F26522", "#C6CBD3")
+		lineageTag: 835d6bd9-2236-43da-bf5e-42f9a7f22e03
+
+	measure 'Coverage Compare' = FORMAT([List kWh], "#,0") & " of " & FORMAT([Latest kWh], "#,0") & " kWh on the latest bill"
+		lineageTag: 8a05c064-79c6-4c91-8658-62d55525b17f
+
+	measure 'List Cost Compare' = "at " & FORMAT([Current Price per kWh], "₱0.00") & " per kWh"
+		lineageTag: 2a042fab-a3ea-41e3-be58-f7209715c682
+
+	measure 'Unlisted Compare' = "add missing appliances or check the hours"
+		lineageTag: f3cd8d70-bc91-4116-91d3-610fc7b6376a
+
+	measure 'Drill Headline' =
+			VAR single = HASONEVALUE(tblBills[BillMonth])
+			VAR m = MAX(tblBills[BillMonth])
+			VAR prev = [Prev Bill Amount]
+			VAR chg = [Bill Amount] - prev
+			VAR t = TOPN(1, VALUES(tblBillLines[Cost Group]), ABS([Amount Change]))
+			VAR g = CONCATENATEX(t, tblBillLines[Cost Group], ", ")
+			VAR gv = SUMX(t, [Amount Change])
+			RETURN
+			    IF(
+			        NOT single, "Open this page from a month: right-click any month in a chart and choose Drill through → Bill details.",
+			    IF(
+			        ISBLANK(prev),
+			        "The " & FORMAT(m, "mmmm yyyy") & " bill was " & FORMAT([Bill Amount], "₱#,0") & " for " & FORMAT([kWh Used], "#,0") & " kWh.",
+			        "The " & FORMAT(m, "mmmm yyyy") & " bill was " & FORMAT(ABS(chg), "₱#,0") & IF(chg >= 0, " more", " less") & " than " & FORMAT(EDATE(m, -1), "mmmm") & "'s; the " & LOWER(g) & " accounts for " & FORMAT(DIVIDE(gv, chg), "0%") & " of the change."
+			    ))
+		lineageTag: 411b0326-8112-42c3-a255-563393fdad81
+
+	measure 'Drill Bill Compare' =
+			VAR m = MAX(tblBills[BillMonth])
+			RETURN IF(ISBLANK([Prev Bill Amount]), "first bill in the data", FORMAT([Bill Change vs Previous], "+0.0%;-0.0%") & " vs " & FORMAT(EDATE(m, -1), "mmm yyyy"))
+		lineageTag: f15f3aee-ef58-4b4c-b6ad-bb4ab41c37d7
+
+	measure 'Drill kWh Compare' = "billing period " & SELECTEDVALUE(tblBills[Billing Period])
+		lineageTag: f0d90f08-145a-4545-a601-2c4e853bcb29
+
+	measure 'Drill Price Compare' =
+			VAR m = MAX(tblBills[BillMonth])
+			VAR p0 = CALCULATE([Price per kWh], REMOVEFILTERS(tblBills), REMOVEFILTERS(DimMonth), VALUES(tblAccounts[CAN]), tblBills[BillMonth] = EDATE(m, -1))
+			RETURN IF(ISBLANK(p0), "per kWh", FORMAT([Price per kWh] - p0, "+₱0.00;-₱0.00") & " per kWh vs previous bill")
+		lineageTag: 273c3b92-885b-4c6c-a7cf-269c253a636f
+
+	measure 'Drill Payment Compare' = "due " & FORMAT(MAX(tblBills[DueDate]), "d mmm yyyy")
+		lineageTag: d607dd25-ddf3-40ef-a839-e5d33cfdca3c
+
+	measure 'Change Bar Color' =
+			VAR mx = MAXX(ALLSELECTED(tblBillLines[Cost Group]), ABS([Amount Change]))
+			RETURN IF(ABS([Amount Change]) = mx && mx > 0, "#F26522", "#C6CBD3")
+		lineageTag: 23025fc9-063a-442d-8fd5-912154d91474
+
+	measure 'Details Headline' = "Every bill and payment, for checking against the Meralco statements."
+		lineageTag: cb54029b-dd89-4541-b2c3-d69dc6a041a4
+
+	measure 'Outlook Budget Line' =
+			VAR fcMonths = CALCULATE(DISTINCTCOUNT(Outlook[MonthDate]), Outlook[Period] = "Forecast")
+			VAR flat = SELECTEDVALUE('Budget Mode'[Mode], "Spread by season") = "Same every month"
+			VAR B = [Budget Amount]
+			RETURN IF(fcMonths > 0, IF(flat, B / 12 * fcMonths, [Fc Cost] * DIVIDE(B, [Fc Cost Total])))
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: b5f70955-7e13-4056-8fe4-9d5b4e16e861
+
+	measure 'Budget Gap Compare' =
+			VAR B = [Budget Amount]
+			VAR F = [Fc Cost Total]
+			RETURN IF(F > B, "forecast is " & FORMAT(F - B, "₱#,0") & " over: use " & FORMAT([Cut Needed Pct], "0%") & " less", "forecast fits, " & FORMAT(B - F, "₱#,0") & " to spare")
+		lineageTag: 0e8fa7ac-0727-4b5b-9716-015e781c94c4
+
+	measure 'Price Low Month' =
+			VAR months = CALCULATETABLE(VALUES(tblBills[BillMonth]), ALLSELECTED(tblBills))
+			VAR t = TOPN(1, months, VAR mm = tblBills[BillMonth] RETURN CALCULATE([Price per kWh], ALLSELECTED(tblBills), tblBills[BillMonth] = mm), ASC)
+			RETURN MAXX(t, tblBills[BillMonth])
+		formatString: mmm yyyy
+		lineageTag: 8995b34b-551f-4765-b73a-46c1ba5ed510
+
+	measure 'Price Before Rise' =
+			VAR low = [Price Low Month]
+			RETURN IF(MAX(tblBills[BillMonth]) <= low, [Price per kWh])
+		formatString: "₱"0.00
+		lineageTag: ef5d2904-8077-4d2f-96b6-c6e13770e7ca
+
+	measure 'Price Rising' =
+			VAR low = [Price Low Month]
+			RETURN IF(MAX(tblBills[BillMonth]) >= low, [Price per kWh])
+		formatString: "₱"0.00
+		lineageTag: c52349ac-ad7d-4b36-9920-9d5f4cbf654e
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: e51944b5-aa81-4b2f-ba3f-e22c8d3b2969
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition #Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 6315143f90f242d59e423ce3dcde8e3a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

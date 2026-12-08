@@ -1,0 +1,103 @@
+table tblAppliances
+	lineageTag: 3109db45-4bff-4bce-a210-76950ce8c25a
+
+	column Appliance
+		dataType: string
+		lineageTag: f4fa17d2-e785-41bc-8e77-40f20203086a
+		summarizeBy: none
+		sourceColumn: Appliance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 3cfdf427-6122-4e73-b172-62c59e4d0662
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: c1a2c2eb-41b8-4793-afb8-8cac88acaaa1
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Watts
+		dataType: double
+		formatString: #,0
+		lineageTag: 1298b407-d35a-4e0e-8302-e0b1001ab137
+		summarizeBy: none
+		sourceColumn: Watts
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoursPerDay
+		dataType: double
+		formatString: 0.0#
+		lineageTag: 2718a5d0-5ae3-485c-8510-9ac5d4c80639
+		summarizeBy: none
+		sourceColumn: HoursPerDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column HotMonthHours
+		dataType: double
+		formatString: 0.0#
+		lineageTag: ad265fa9-511d-4bcb-9677-0d382bd0d265
+		summarizeBy: none
+		sourceColumn: HotMonthHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysPerMonth
+		dataType: double
+		formatString: 0
+		lineageTag: e0a0ec52-20a5-4256-add8-472fed10ba84
+		summarizeBy: none
+		sourceColumn: DaysPerMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentRunning
+		dataType: double
+		formatString: 0%
+		lineageTag: 005f3aff-16ad-4b3a-8f2a-8b598b32c80a
+		summarizeBy: none
+		sourceColumn: PercentRunning
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 35ecc831-e9dd-4562-9a2d-1e4af76c3ce4
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAN
+		dataType: string
+		lineageTag: a9a5e2da-20eb-4172-8641-332eff97e8d3
+		summarizeBy: none
+		sourceColumn: CAN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblAppliances = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblAppliances", Kind = "Table"]}[Data],
+				  #"Kept columns" = Table.SelectColumns(#"Navigation 1", {"Appliance", "Category", "Quantity", "Watts", "HoursPerDay", "HotMonthHours", "DaysPerMonth", "PercentRunning", "Notes", "CAN"}),
+				  #"Removed blank rows" = Table.SelectRows(#"Kept columns", each [Appliance] <> null and [Appliance] <> ""),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Removed blank rows", {{"Appliance", type text}, {"Category", type text}, {"Quantity", Int64.Type}, {"Watts", type number}, {"HoursPerDay", type number}, {"HotMonthHours", type number}, {"DaysPerMonth", type number}, {"PercentRunning", type number}, {"Notes", type text}, {"CAN", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Meralco"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "59bb2b5a-36d1-4bb8-bd89-a2130050fb39"
+  }
+}

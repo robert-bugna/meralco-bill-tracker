@@ -1,0 +1,28 @@
+relationship AutoDetected_2015ed1c-3dfc-4741-b2d6-df5b075ab7ca
+	fromColumn: tblBillLines.InvoiceNo
+	toColumn: tblBills.InvoiceNo
+
+relationship 6387b60c-b29e-41cc-9dad-9a081de7df96
+	fromColumn: tblBills.BillMonth
+	toColumn: DimMonth.MonthDate
+
+relationship 7f96f3ad-f087-439a-9c58-2b6bc74970d8
+	fromColumn: tblConsumption.MonthDate
+	toColumn: DimMonth.MonthDate
+
+relationship 2f82ff9e-875f-4058-8b24-82a7bab5dff8
+	fromColumn: tblBills.CAN
+	toColumn: tblAccounts.CAN
+
+relationship 2c9ca3ff-7c5b-417e-9107-630d8383f1db
+	fromColumn: tblConsumption.CAN
+	toColumn: tblAccounts.CAN
+
+relationship f8486693-4600-4cb7-a0a8-609d5b4394ba
+	fromColumn: tblAppliances.CAN
+	toColumn: tblAccounts.CAN
+
+relationship 248291f0-b9f6-4ab5-8f5c-6d0553e64fac
+	fromColumn: Outlook.CAN
+	toColumn: tblAccounts.CAN
+

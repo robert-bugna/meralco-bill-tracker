@@ -1,0 +1,32 @@
+table tblSettings
+	lineageTag: aec5ccb5-60ac-4de6-adbd-12c502119cad
+
+	column Setting
+		dataType: string
+		lineageTag: 9d3c01e2-5c7c-4383-b5b9-f57fc45925b6
+		summarizeBy: none
+		sourceColumn: Setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: 69233369-391a-4851-9e67-20846b52ded7
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tblSettings = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+				  #"Navigation 1" = Source{[Item = "tblSettings", Kind = "Table"]}[Data],
+				  #"Kept columns" = Table.SelectColumns(#"Navigation 1", {"Setting", "Value"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Kept columns", {{"Setting", type text}, {"Value", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

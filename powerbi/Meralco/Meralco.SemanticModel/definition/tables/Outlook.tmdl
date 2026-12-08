@@ -1,0 +1,112 @@
+table Outlook
+	lineageTag: 8a57e0d7-f8a8-4deb-ad72-c08e2a20a43c
+
+	column CAN
+		dataType: string
+		lineageTag: 3cf3aa1d-8b4c-4d72-91b8-582de34f50c2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CAN]
+
+	column MonthDate
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4807a072-e450-4912-a640-aad477e9cbc5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthDate]
+
+	column Period
+		dataType: string
+		lineageTag: 60400553-f355-4d78-adbb-2e0272020186
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column kWh
+		dataType: double
+		formatString: #,0
+		lineageTag: 57c76f6b-48a5-4633-9528-1a4347319cd3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [kWh]
+
+	column 'Actual Bill'
+		dataType: double
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 732940e7-514d-4a28-842c-e636c05fab22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Actual Bill]
+
+	column 'Same Price'
+		dataType: double
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 4c4cd67a-ba63-4f9e-9ec5-fece4981d2b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Same Price]
+
+	column 'Rising Price'
+		dataType: double
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 43518ef1-d67b-4269-81c9-02133d2136aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rising Price]
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: fa725b3a-dbf0-44fb-8d8e-355e600d3266
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Label]
+		sortByColumn: MonthDate
+
+	partition Outlook = calculated
+		mode: import
+		source =
+				VAR accts = SELECTCOLUMNS(DISTINCT(tblAccounts[CAN]), "Acct", tblAccounts[CAN])
+				VAR res =
+				    GENERATE(
+				        accts,
+				        VAR acct = [Acct]
+				        VAR lastM = CALCULATE(MAX(tblBills[BillMonth]), tblBills[CAN] = acct)
+				        VAR lastPrice = CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])), tblBills[CAN] = acct, tblBills[BillMonth] = lastM)
+				        VAR yearAgoPrice = CALCULATE(DIVIDE(SUM(tblBills[TotalEnergyAmount]), SUM(tblBills[kWh])), tblBills[CAN] = acct, tblBills[BillMonth] = EDATE(lastM, -12))
+				        VAR monthlyRise = IF(ISBLANK(yearAgoPrice), 0, (lastPrice - yearAgoPrice) / 12)
+				        VAR k3 = CALCULATE(SUM(tblConsumption[kWh]), tblConsumption[CAN] = acct, tblConsumption[MonthDate] > EDATE(lastM, -3), tblConsumption[MonthDate] <= lastM)
+				        VAR k3prev = CALCULATE(SUM(tblConsumption[kWh]), tblConsumption[CAN] = acct, tblConsumption[MonthDate] > EDATE(lastM, -15), tblConsumption[MonthDate] <= EDATE(lastM, -12))
+				        VAR factor = DIVIDE(k3, k3prev, 1)
+				        VAR actualRows =
+				            SELECTCOLUMNS(
+				                FILTER(tblBills, tblBills[CAN] = acct),
+				                "MonthDate", tblBills[BillMonth],
+				                "Period", "Actual",
+				                "kWh", tblBills[kWh] * 1.0,
+				                "Actual Bill", tblBills[TotalEnergyAmount],
+				                "Same Price", IF(tblBills[BillMonth] = lastM, tblBills[TotalEnergyAmount]),
+				                "Rising Price", IF(tblBills[BillMonth] = lastM, tblBills[TotalEnergyAmount])
+				            )
+				        VAR f1 = ADDCOLUMNS(GENERATESERIES(1, 12, 1), "@m", EDATE(lastM, [Value]))
+				        VAR f2 = ADDCOLUMNS(f1, "@k", ROUND(LOOKUPVALUE(tblConsumption[kWh], tblConsumption[MonthDate], EDATE([@m], -12), tblConsumption[CAN], acct) * factor, 0))
+				        VAR futureRows =
+				            SELECTCOLUMNS(
+				                f2,
+				                "MonthDate", [@m],
+				                "Period", "Forecast",
+				                "kWh", [@k] * 1.0,
+				                "Actual Bill", BLANK(),
+				                "Same Price", [@k] * lastPrice,
+				                "Rising Price", [@k] * (lastPrice + monthlyRise * [Value])
+				            )
+				        RETURN FILTER(UNION(actualRows, futureRows), NOT ISBLANK(lastM))
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        res,
+				        "CAN", [Acct], "MonthDate", [MonthDate], "Period", [Period], "kWh", [kWh],
+				        "Actual Bill", [Actual Bill], "Same Price", [Same Price], "Rising Price", [Rising Price],
+				        "Month Label", FORMAT([MonthDate], "mmm yy")
+				    )
+

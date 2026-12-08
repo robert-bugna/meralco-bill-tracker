@@ -1,0 +1,50 @@
+table DimMonth
+	lineageTag: a6d5d970-c2f3-4499-b299-432b7cfc0a4e
+
+	column MonthDate
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: b50ab366-0e5a-4b86-bfdf-21b57ecd83d7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthDate]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a7e518f-e7c4-45c2-b310-57d153780786
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: a4743753-af94-4429-bfdb-ef96709ab52e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: 88b9717c-4471-4e59-aa7b-02a85be8c8f6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Label]
+		sortByColumn: MonthDate
+
+	partition DimMonth = calculated
+		mode: import
+		source =
+				VAR firstMonth = MIN(MIN(tblConsumption[MonthDate]), MIN(tblBills[BillMonth]))
+				VAR lastMonth = MAX(MAX(tblConsumption[MonthDate]), MAX(tblBills[BillMonth]))
+				VAR months = FILTER(CALENDAR(firstMonth, lastMonth), DAY([Date]) = 1)
+				RETURN
+				    SELECTCOLUMNS(
+				        months,
+				        "MonthDate", [Date],
+				        "Year", YEAR([Date]),
+				        "Month", MONTH([Date]),
+				        "Month Label", FORMAT([Date], "mmm yy")
+				    )
+

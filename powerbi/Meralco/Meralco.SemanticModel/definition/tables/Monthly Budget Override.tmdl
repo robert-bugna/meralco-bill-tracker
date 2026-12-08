@@ -1,0 +1,14 @@
+table 'Monthly Budget Override'
+	lineageTag: 31e4bcec-ee6c-4201-990e-36a81ec16a4a
+
+	column 'Try a monthly budget'
+		dataType: int64
+		formatString: "₱"#,0;-"₱"#,0;"₱"#,0
+		lineageTag: 99a2ecdb-25fa-41ae-8d31-0cf3881ca47a
+		summarizeBy: none
+		sourceColumn: [Try a monthly budget]
+
+	partition 'Monthly Budget Override' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(6000, 20000, 500), "Try a monthly budget", [Value])
+

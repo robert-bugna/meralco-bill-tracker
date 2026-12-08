@@ -1,0 +1,206 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 516.38305001469371,
+            "y": 5
+          },
+          "nodeIndex": "tblBillLines",
+          "nodeLineageTag": "1f096084-d4b6-4ea0-8e38-fc34a8960c08",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 28.201561193185228,
+            "y": 18
+          },
+          "nodeIndex": "tblBills",
+          "nodeLineageTag": "3971576c-879a-4a0c-9418-cde989e08bcc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 419.38305001469371,
+            "y": 430.42234897992228
+          },
+          "nodeIndex": "tblConsumption",
+          "nodeLineageTag": "771f98b7-9fb1-4b36-a20e-c6ea2f401f3f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 386.98511077959955
+          },
+          "nodeIndex": "tblPayments",
+          "nodeLineageTag": "7a79377e-21c1-4846-9ae7-6b82aa9bac1f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3830500146937,
+            "y": 66.4223489799223
+          },
+          "nodeIndex": "#Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Budget Mode",
+          "nodeLineageTag": "24e7d659-274a-4b4c-989b-fd8e69cbe20c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Budget Override",
+          "nodeLineageTag": "eb0b8151-32a8-44f0-9981-1ef5c3936eb0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "DimMonth",
+          "nodeLineageTag": "a6d5d970-c2f3-4499-b299-432b7cfc0a4e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Hours Cut",
+          "nodeLineageTag": "b677279c-5175-4408-b53b-499dc0b8768c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "LastRefresh",
+          "nodeLineageTag": "af4d8e8e-a24b-4d02-af55-9404c75be7f4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Monthly Budget Override",
+          "nodeLineageTag": "31e4bcec-ee6c-4201-990e-36a81ec16a4a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Outlook",
+          "nodeLineageTag": "8a57e0d7-f8a8-4deb-ad72-c08e2a20a43c",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Price Scenario",
+          "nodeLineageTag": "8ce76cfc-31d2-4e3f-ad19-988d2c1bdbba",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Target kWh",
+          "nodeLineageTag": "555e6799-5218-4c83-9690-8add236acee7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "tblAccounts",
+          "nodeLineageTag": "596e06ba-b541-4201-bb99-c56a421e363f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "tblAppliances",
+          "nodeLineageTag": "3109db45-4bff-4bce-a210-76950ce8c25a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "tblSettings",
+          "nodeLineageTag": "aec5ccb5-60ac-4de6-adbd-12c502119cad",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

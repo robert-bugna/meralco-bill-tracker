@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d5c2e8a17b4f390e6a21",
+  "displayName": "Usage target",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "targetchart",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targetchart",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targetchart",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targetchart",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targetchart",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targetchart",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targetchart",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "kpicmp0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "kpicmp1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "kpicmp2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "targettable",
+      "target": "headline",
+      "type": "NoFilter"
+    }
+  ]
+}

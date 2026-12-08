@@ -1,0 +1,7 @@
+expression ExcelFilePath = "C:\meralco-bill-tracker\data\Meralco_Bill_Tracker_Demo.xlsx" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: d9b9cb0e-3710-4d77-8e8f-b47876453f7b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
